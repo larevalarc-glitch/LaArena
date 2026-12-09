@@ -9,12 +9,15 @@ package edu.masanz.da.prog.ut4.la;
  * @author Examen UT4
  * @version 2.0
  */
-public class Inventario implements Imprimible
-{
-    /** Vida mínima que recupera la poción. */
+public class Inventario implements Imprimible {
+    /**
+     * Vida mínima que recupera la poción.
+     */
     public static final int MIN_CURACION = 15;
 
-    /** Vida máxima que recupera la poción. */
+    /**
+     * Vida máxima que recupera la poción.
+     */
     public static final int MAX_CURACION = 40;
 
     private Arma arma1;
@@ -30,9 +33,12 @@ public class Inventario implements Imprimible
      * @param arma1 primera arma (la que se usa al principio)
      * @param arma2 segunda arma (de repuesto)
      */
-    public Inventario(Arma arma1, Arma arma2)
-    {
+    public Inventario(Arma arma1, Arma arma2) {
         // TODO Ejercicio 2.1
+        this.arma1 = armaValida(arma1);
+        this.arma2 = armaValida(arma2);
+        this.armaEnUso = this.arma1;
+
     }
 
     /**
@@ -40,17 +46,21 @@ public class Inventario implements Imprimible
      *
      * @param arma1 primera arma (la que se usa al principio)
      */
-    public Inventario(Arma arma1)
-    {
+    public Inventario(Arma arma1) {
         // TODO Ejercicio 2.1
+        this.arma1 = armaValida(arma1);
+        this.arma2 = new Arma();
+        this.armaEnUso = this.arma1;
     }
 
     /**
      * Constructor por defecto: dos armas por defecto y la poción disponible.
      */
-    public Inventario()
-    {
+    public Inventario() {
         // TODO Ejercicio 2.1
+        this.arma1 = new Arma();
+        this.arma2 = new Arma();
+        this.tienePocionVida = true;
     }
 
     /**
@@ -59,8 +69,7 @@ public class Inventario implements Imprimible
      * @param arma arma a comprobar
      * @return el arma recibida o una "Daga básica" si era null
      */
-    private Arma armaValida(Arma arma)
-    {
+    private Arma armaValida(Arma arma) {
         if (arma == null) {
             return new Arma();
         }
@@ -73,10 +82,13 @@ public class Inventario implements Imprimible
      *
      * @return el arma que queda en uso tras el cambio
      */
-    public Arma cambiarArma()
-    {
+    public Arma cambiarArma() {
         // TODO Ejercicio 2.2 (sustituye el return null)
-        return null;
+        if (armaEnUso == arma1){
+            return armaEnUso = arma2;
+        }else {
+            return armaEnUso = arma1;
+        }
     }
 
     /**
@@ -87,27 +99,31 @@ public class Inventario implements Imprimible
      *
      * @return vida recuperada, o 0 si ya no quedaba poción
      */
-    public int usarPocion()
-    {
+    public int usarPocion() {
         // TODO Ejercicio 2.3 (sustituye el return 0)
-        return 0;
+        if (tienePocionVida){
+           int curacion = Dado.tirarDado(MIN_CURACION,MAX_CURACION);
+           return curacion;
+        }else {
+            return 0;
+        }
     }
 
     /**
      * Muestra las dos armas (marcando la que está en uso con *) y si queda poción.
+     *
+     * @return
      */
     @Override
-    public void mostrarEstado()
-    {
+    public void mostrarEstado() {
         String pocion;
         if (tienePocionVida) {
             pocion = "Sí";
-        }
-        else {
+        } else {
             pocion = "No";
         }
         System.out.println("    Inventario: " + describir(arma1) + " / " + describir(arma2)
-            + " | Poción de vida: " + pocion);
+                + " | Poción de vida: " + pocion);
     }
 
     /**
@@ -116,8 +132,7 @@ public class Inventario implements Imprimible
      * @param arma arma a describir
      * @return descripción del arma
      */
-    private String describir(Arma arma)
-    {
+    private String describir(Arma arma) {
         String texto = arma.getNombre() + " (" + arma.getDanoBase() + ")";
         if (arma == armaEnUso) {
             texto = "*" + texto;
@@ -128,16 +143,14 @@ public class Inventario implements Imprimible
     /**
      * @return el arma que se está usando
      */
-    public Arma getArmaEnUso()
-    {
+    public Arma getArmaEnUso() {
         return armaEnUso;
     }
 
     /**
      * @return la primera arma
      */
-    public Arma getArma1()
-    {
+    public Arma getArma1() {
         return arma1;
     }
 
@@ -147,16 +160,22 @@ public class Inventario implements Imprimible
      *
      * @param arma1 nueva primera arma
      */
-    public void setArma1(Arma arma1)
-    {
-        // TODO Ejercicio 2.4
+    public void setArma1(Arma arma1) {
+        // TODO Ejercicio 2.4}
+        if (arma1 == null) {
+            this.arma1 = new Arma();
+        } else {
+            this.arma1 = armaValida(arma1);
+            if (armaEnUso != this.arma2){
+                this.armaEnUso = this.arma1;
+            }
+        }
     }
 
     /**
      * @return la segunda arma
      */
-    public Arma getArma2()
-    {
+    public Arma getArma2() {
         return arma2;
     }
 
@@ -166,16 +185,22 @@ public class Inventario implements Imprimible
      *
      * @param arma2 nueva segunda arma
      */
-    public void setArma2(Arma arma2)
-    {
+    public void setArma2(Arma arma2) {
         // TODO Ejercicio 2.4
+        if (arma2 == null) {
+            this.arma2 = new Arma();
+        } else {
+            this.arma2 = armaValida(arma2);
+            if (armaEnUso != this.arma1){
+                this.armaEnUso = this.arma2;
+            }
+        }
     }
 
     /**
      * @return true si todavía queda la poción de vida
      */
-    public boolean tienePocionVida()
-    {
+    public boolean tienePocionVida() {
         return tienePocionVida;
     }
 }

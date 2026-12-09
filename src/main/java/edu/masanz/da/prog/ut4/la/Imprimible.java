@@ -10,6 +10,8 @@ public interface Imprimible
 {
     /**
      * Muestra por consola el estado actual del objeto.
+     *
+     * @return
      */
     void mostrarEstado();
 }

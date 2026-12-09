@@ -23,6 +23,8 @@ public class Arma
      */
     public Arma()
     {
+        nombre =  "Daga básica";
+        danoBase = DANO_POR_DEFECTO;
         // TODO Ejercicio 1.1
     }
 
@@ -35,6 +37,12 @@ public class Arma
      */
     public Arma(String nombre, int danoBase)
     {
+        this.nombre = nombre;
+        if (danoBase < 0 || danoBase > MAX_DANO){
+            this.danoBase = DANO_POR_DEFECTO;
+        }else {
+            this.danoBase = danoBase;
+        }
         // TODO Ejercicio 1.1
     }
 
@@ -58,7 +66,7 @@ public class Arma
     public int calcularDano()
     {
         // TODO Ejercicio 1.2 (sustituye el return 0)
-        return 0;
+        return  Dado.tirarDado(danoBase,MAX_DANO);
     }
 
     /**

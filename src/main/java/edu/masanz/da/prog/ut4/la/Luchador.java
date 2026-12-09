@@ -27,6 +27,15 @@ public class Luchador implements Imprimible
     public Luchador(String nombre, int puntosVida, Inventario inventario)
     {
         // TODO Ejercicio 3.1
+        this.nombre = nombre;
+        this.puntosVida=0;
+        setPuntosVida(puntosVida);
+        if (inventario == null){
+            this.inventario = new Inventario();
+        }else {
+            this.inventario = inventario;
+        }
+        totalLuchadores++;
     }
 
     /**
@@ -39,6 +48,14 @@ public class Luchador implements Imprimible
     public Luchador(String nombre, int puntosVida)
     {
         // TODO Ejercicio 3.1
+        this.nombre = nombre;
+        if (puntosVida < 0){
+            this.puntosVida = 0;
+        }else{
+            this.puntosVida = puntosVida;
+        }
+        this.inventario = new Inventario();
+        totalLuchadores++;
     }
 
     /**
@@ -53,6 +70,14 @@ public class Luchador implements Imprimible
     public Luchador(String nombre, int puntosVida, Arma arma1, Arma arma2)
     {
         // TODO Ejercicio 3.1
+        this.nombre = nombre;
+        if (puntosVida < 0){
+            this.puntosVida = 0;
+        }else{
+            this.puntosVida = puntosVida;
+        }
+        this.inventario = new Inventario(arma1,arma2);
+        totalLuchadores++;
     }
 
     /**
@@ -64,6 +89,8 @@ public class Luchador implements Imprimible
     public void recibirDano(int cantidad)
     {
         // TODO Ejercicio 3.2
+        setPuntosVida(getPuntosVida() - cantidad);
+        System.out.println(getNombre() + " recibe " + cantidad + " de daño. Vida restante: " +getPuntosVida()+".");
     }
 
     /**
@@ -72,7 +99,11 @@ public class Luchador implements Imprimible
     public boolean estaVivo()
     {
         // TODO Ejercicio 3.2 (sustituye el return false)
-        return false;
+        if (getPuntosVida() > 0){
+            return true;
+        }else{
+            return false;
+        }
     }
 
     /**
@@ -83,6 +114,9 @@ public class Luchador implements Imprimible
     public void atacar(Luchador enemigo)
     {
         // TODO Ejercicio 3.3
+        int ataque = Dado.tirarDado(inventario.getArmaEnUso().getDanoBase(),Arma.MAX_DANO);
+        enemigo.setPuntosVida(getPuntosVida() - ataque);
+        System.out.println(getNombre() + " ataca a " + enemigo.getNombre()+ " con " + inventario.getArmaEnUso() + "(" + ataque + " de daño).");
     }
 
     /**
@@ -95,6 +129,9 @@ public class Luchador implements Imprimible
     public void atacar(Luchador enemigo, int danoExtra)
     {
         // TODO Ejercicio 3.3
+        int ataque = Dado.tirarDado(inventario.getArmaEnUso().getDanoBase(),Arma.MAX_DANO);
+        enemigo.setPuntosVida(getPuntosVida() - ataque);
+        System.out.println(getNombre() + " ataca a " + enemigo.getNombre()+ " con " + inventario.getArmaEnUso() + "(" + ataque + "+" + danoExtra + (ataque+danoExtra) + "de daño).");
     }
 
     /**
@@ -103,6 +140,8 @@ public class Luchador implements Imprimible
     public void cambiarArma()
     {
         // TODO Ejercicio 3.4
+        inventario.cambiarArma();
+        System.out.println(getNombre()+ " cambia de arma y empuña" + inventario.getArmaEnUso() + "(daño " + inventario.getArmaEnUso().getDanoBase()+")");
     }
 
     /**
@@ -112,15 +151,29 @@ public class Luchador implements Imprimible
     public void tomarPocion()
     {
         // TODO Ejercicio 3.4
+        if (inventario.tienePocionVida()){
+            int heal = inventario.usarPocion();
+            System.out.println(getNombre()+ " bebe la poción de vida y recupera " + heal + " puntos de vida (vida: " + getPuntosVida()+").");
+        }else{
+            System.out.println(getNombre() + " busca en su inventario, pero ya no le queda poción de vida.");
+        }
     }
 
     /**
      * Muestra el nombre, los puntos de vida y el arma en uso del luchador
      * y, en la línea siguiente, el contenido de su inventario.
+     *
+     * @return
      */
     // TODO Ejercicio 3.5 (no olvides la anotación adecuada)
     public void mostrarEstado()
     {
+        System.out.printf("%s | Vida: %d | Arma: %s (daño %d)\n" +
+                "    Inventario: *%s (%d) / %s (%d) | Poción de vida: %s",
+                getNombre(),getPuntosVida(),inventario.getArmaEnUso().getNombre(),
+                inventario.getArmaEnUso().getDanoBase(),inventario.getArma1().getNombre(),
+                inventario.getArma1().getDanoBase(),inventario.getArma2().getNombre(),
+                inventario.getArma2().getDanoBase(),inventario.tienePocionVida()? "Si":"No");
         // TODO Ejercicio 3.5
     }
 

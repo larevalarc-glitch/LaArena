@@ -69,29 +69,29 @@ public class Combate
         //         hacha  -> "Hacha de Guerra", daño 35
         //         baston -> "Bastón de Fuego", daño 15
         //         daga   -> "Daga Élfica", daño 20
-        Arma espada = null;
-        Arma hacha = null;
-        Arma baston = null;
-        Arma daga = null;
+        Arma espada = new Arma("Espada Larga",25);
+        Arma hacha = new Arma("Hacha de Guerra",35);
+        Arma baston = new Arma("Baston de Fuego",15);
+        Arma daga = new Arma("Daga Élfica",20);
 
         // TODO 2: sustituye null creando los inventarios:
         //         mochilaThorin  -> la espada (en uso) y el hacha
         //         mochilaGandalf -> el bastón (en uso) y la daga
-        Inventario mochilaThorin = null;
-        Inventario mochilaGandalf = null;
+        Inventario mochilaThorin = new Inventario(espada,hacha);
+        Inventario mochilaGandalf = new Inventario(baston,daga);
 
         // TODO 3: sustituye null creando los luchadores:
         //         thorin  -> "Thorin", 100 de vida, su inventario
         //         gandalf -> "Gandalf", 100 de vida, su inventario
-        Luchador thorin = null;
-        Luchador gandalf = null;
+        Luchador thorin = new Luchador("Thorin",100,mochilaThorin);
+        Luchador gandalf = new Luchador("Gandalf",100,mochilaGandalf);
 
         System.out.println("==========================================");
         System.out.println("       BIENVENIDOS A LA ARENA");
         System.out.println("==========================================");
         // TODO 4: sustituye el 0 por el número de luchadores creados
         //         (utiliza el método de clase de Luchador)
-        System.out.println("Luchadores en la arena: " + 0);
+        System.out.println("Luchadores en la arena: " + Luchador.getTotalLuchadores());
         System.out.println(thorin.getNombre() + " vs " + gandalf.getNombre());
         System.out.println("------------------------------------------");
         System.out.println(thorin.getNombre() + " lleva en su inventario:");
@@ -107,8 +107,18 @@ public class Combate
         int turno = 0;
         // TODO 5: sustituye la condición "turno < 0" por la correcta:
         //         el combate continúa mientras los dos luchadores sigan vivos
-        while (turno < 0) {
-
+        while (thorin.estaVivo() && gandalf.estaVivo()) {
+        turno++;
+            System.out.println("------------- TURNO "+turno+" -------------");
+            System.out.println(" ");
+            thorin.mostrarEstado();
+            System.out.println(" ");
+            gandalf.mostrarEstado();
+            System.out.println(" ");
+            jugarTurno(thorin,gandalf);
+            if (gandalf.estaVivo()){
+                jugarTurno(gandalf,thorin);
+            }
             // TODO 5 (cont.): incrementa el contador de turno, muestra una línea en blanco,
             //         la cabecera del turno con el formato
             //         "------------- TURNO 1 -------------"
@@ -133,7 +143,15 @@ public class Combate
 
         // TODO 7: muestra el estado final de ambos luchadores y, a continuación,
         //         el ganador con el formato "¡Thorin es el ganador de La Arena!"
-
+        thorin.mostrarEstado();
+        System.out.println(" ");
+        gandalf.mostrarEstado();
+        System.out.println(" ");
+        if (thorin.estaVivo()){
+            System.out.println("¡"+thorin.getNombre() + " es el ganador de La Arena!");
+        }else {
+            System.out.println("¡"+ gandalf.getNombre() + " es el ganador de La Arena!");
+        }
 
         System.out.println("==========================================");
     }
