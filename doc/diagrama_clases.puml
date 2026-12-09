@@ -1,0 +1,109 @@
+@startuml La_Arena
+title La Arena - Diagrama de clases
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+left to right direction
+
+interface Imprimible <<interface>> {
+    + mostrarEstado() : void
+}
+
+class Arma {
+    + {static} MAX_DANO : int = 50 {readOnly}
+    - {static} DANO_POR_DEFECTO : int = 10 {readOnly}
+    - nombre : String
+    - danoBase : int
+    --
+    + Arma()
+    + Arma(nombre : String, danoBase : int)
+    - esDanoValido(dano : int) : boolean
+    + calcularDano() : int
+    + getNombre() : String
+    + setNombre(nombre : String) : void
+    + getDanoBase() : int
+    + setDanoBase(danoBase : int) : void
+}
+
+class Inventario {
+    + {static} MIN_CURACION : int = 15 {readOnly}
+    + {static} MAX_CURACION : int = 40 {readOnly}
+    - arma1 : Arma
+    - arma2 : Arma
+    - armaEnUso : Arma
+    - tienePocionVida : boolean = true
+    --
+    + Inventario(arma1 : Arma, arma2 : Arma)
+    + Inventario(arma1 : Arma)
+    + Inventario()
+    - armaValida(arma : Arma) : Arma
+    + cambiarArma() : Arma
+    + usarPocion() : int
+    + mostrarEstado() : void
+    - describir(arma : Arma) : String
+    + getArmaEnUso() : Arma
+    + getArma1() : Arma
+    + setArma1(arma1 : Arma) : void
+    + getArma2() : Arma
+    + setArma2(arma2 : Arma) : void
+    + tienePocionVida() : boolean
+}
+
+class Luchador {
+    - {static} totalLuchadores : int = 0
+    - nombre : String
+    - puntosVida : int
+    - inventario : Inventario
+    --
+    + Luchador(nombre : String, puntosVida : int, inventario : Inventario)
+    + Luchador(nombre : String, puntosVida : int)
+    + Luchador(nombre : String, puntosVida : int, arma1 : Arma, arma2 : Arma)
+    + recibirDano(cantidad : int) : void
+    + estaVivo() : boolean
+    + atacar(enemigo : Luchador) : void
+    + atacar(enemigo : Luchador, danoExtra : int) : void
+    + cambiarArma() : void
+    + tomarPocion() : void
+    + mostrarEstado() : void
+    + {static} getTotalLuchadores() : int
+    + getNombre() : String
+    + setNombre(nombre : String) : void
+    + getPuntosVida() : int
+    + setPuntosVida(puntosVida : int) : void
+    + getInventario() : Inventario
+    + setInventario(inventario : Inventario) : void
+}
+
+class Dado <<utility>> {
+    + {static} CARAS : int = 6 {readOnly}
+    --
+    - Dado()
+    + {static} tirarDado(min : int, max : int) : int
+    + {static} tirarDado() : int
+}
+
+class Combate {
+    + {static} VIDA_PARA_POCION : int = 30 {readOnly}
+    + {static} DANO_CRITICO : int = 15 {readOnly}
+    --
+    - {static} jugarTurno(atacante : Luchador, enemigo : Luchador) : void
+    + {static} main(args : String[]) : void
+}
+
+' Relaciones
+Imprimible <|.. Luchador
+Imprimible <|.. Inventario
+Luchador *-- "1" Inventario : inventario
+Inventario o-- "2" Arma : arma1, arma2
+Inventario --> "1" Arma : armaEnUso
+Inventario ..> Dado : usa >
+Luchador ..> Luchador : ataca >
+Arma ..> Dado : usa >
+
+Combate ..> Luchador : <<create>>
+Combate ..> Arma : <<create>>
+Combate ..> Inventario : <<create>>
+Combate ..> Dado : usa >
+
+@enduml
